@@ -1,0 +1,19 @@
+# Node
+node_modules/
+dist/
+
+# SQLite WAL (temporales)
+*.db-wal
+*.db-shm
+
+# Env
+.env
+.env.local
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log

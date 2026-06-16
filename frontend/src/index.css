@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #FAF6EF;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(33,28,24,0.05) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: #211C18;
+  font-family: "Work Sans", sans-serif;
+}
+
+/* Pestaña/sello rotado, usado para badges de género y rating */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+
+/* Lomo de libro (signature element) */
+.spine {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.scrollbar-thin::-webkit-scrollbar { height: 8px; width: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(33,28,24,0.18); border-radius: 999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+
+@layer components {
+  .input {
+    @apply w-full bg-paper border border-ink/15 rounded-card px-3 py-2 text-sm
+           focus:outline-none focus:border-crimson transition-colors;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
